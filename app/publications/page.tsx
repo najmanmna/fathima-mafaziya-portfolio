@@ -118,7 +118,7 @@ export default function PublicationsPage() {
           </div>
           <h1 className="text-6xl md:text-7xl lg:text-[90px] font-lora text-ocean leading-[1.05] tracking-tight">
             Publications <br className="hidden md:block" />
-            <span className="italic text-sage font-light">& Research.</span>
+            <span className="text-sage font-light">& Research.</span>
           </h1>
         </div>
         

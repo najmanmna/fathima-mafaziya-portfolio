@@ -23,7 +23,7 @@ export default function OutreachPage() {
           </div>
           <h1 className="text-6xl md:text-7xl lg:text-[90px] font-lora text-ocean leading-[1.05] tracking-tight">
             Outreach <br className="hidden md:block" />
-            <span className="italic text-sage font-light">& Impact.</span>
+            <span className="text-sage font-light">& Impact.</span>
           </h1>
         </div>
         

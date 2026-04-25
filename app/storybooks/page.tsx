@@ -24,7 +24,7 @@ export default function StorybooksPage() {
           </div>
           <h1 className="text-6xl md:text-7xl lg:text-[90px] font-lora text-ocean leading-[1.05] tracking-tight">
             Children's <br className="hidden md:block" />
-            <span className="italic text-coral font-light">Storybooks.</span>
+            <span className="text-coral font-light">Storybooks.</span>
           </h1>
         </div>
         
