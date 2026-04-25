@@ -1,0 +1,192 @@
+{
+  "focusAreas": [
+    {
+      "id": "governance",
+      "title": "Coastal Governance",
+      "description": "Analyzing land-sea governance, stakeholder participation, and strategies for sustainability transformations.",
+      "link": "/research#governance",
+      "linkText": "Read more"
+    },
+    {
+      "id": "mangroves",
+      "title": "Mangrove Systems",
+      "description": "Mapping conservation conflicts and stakeholder perceptions utilizing social network analysis and serious gaming.",
+      "link": "/research#mangroves",
+      "linkText": "Read more"
+    },
+    {
+      "id": "biodiversity",
+      "title": "Biodiversity",
+      "description": "Investigating fungal communities, flora dominance, and human health risks in coastal lagoon ecosystems.",
+      "link": "/research#biodiversity",
+      "linkText": "Read more"
+    }
+  ],
+  "focusAreas": [
+    {
+      "id": "governance",
+      "title": "Coastal Governance",
+      "description": "Analyzing land-sea governance, stakeholder participation, and strategies for sustainability transformations.",
+      "link": "/research#governance",
+      "linkText": "Read more"
+    },
+    {
+      "id": "mangroves",
+      "title": "Mangrove Systems",
+      "description": "Mapping conservation conflicts and stakeholder perceptions utilizing social network analysis and serious gaming.",
+      "link": "/research#mangroves",
+      "linkText": "Read more"
+    },
+    {
+      "id": "biodiversity",
+      "title": "Biodiversity",
+      "description": "Investigating fungal communities, flora dominance, and human health risks in coastal lagoon ecosystems.",
+      "link": "/research#biodiversity",
+      "linkText": "Read more"
+    }
+  ],
+  "featuredHighlight": {
+    "tag": "Current Initiative",
+    "title": "Bluegreen Governance",
+    "description": "Currently serving as the Work Package 4 Coordinator for the EU Horizon Europe & UKRI initiative, leading methodological development for governance analysis across interdisciplinary institutions.",
+    "linkText": "View all outreach & impact",
+    "linkUrl": "/outreach"
+  },
+  "publications": {
+    "journals": [
+      {
+        "id": "j1",
+        "year": "2025",
+        "title": "Strategies for transforming coastal governance: Addressing interdependent dimensions.",
+        "authors": "Nijamdeen, M., Löhr, A., Van Assche, K., & Beunen, R.",
+        "journal": "Ocean and Society, 2, Article 10338",
+        "doi": "https://doi.org/10.17645/oas.10338"
+      },
+      {
+        "id": "j2",
+        "year": "2025",
+        "title": "Understanding flood governance in the Dutch-Flemish Scheldt estuary: An evolutionary governance perspective.",
+        "authors": "Vitale, C., Crabbé, A., Meijerink, S., Fletcher, C., Nijamdeen, T. W. G. F. M., & Wiering, M.",
+        "journal": "Ocean and Society, 2, 1-26",
+        "doi": "https://doi.org/10.17645/oas.10330"
+      },
+      {
+        "id": "j3",
+        "year": "2024",
+        "title": "Stakeholder perceptions in mangrove management in the Jaffna Peninsula, Sri Lanka.",
+        "authors": "Nijamdeen, T. W. G. F. M., Peruzzo, S., Kodikara, K. A. S., et al.",
+        "journal": "Forest Policy and Economics, 164, 103236",
+        "doi": "https://doi.org/10.1016/j.forpol.2024.103236"
+      }
+    ],
+    "conferences": [
+      {
+        "id": "c1",
+        "year": "2025",
+        "title": "Strategies for transforming coastal governance: Addressing barriers and evolving dependencies.",
+        "authors": "Nijamdeen, T.W.G.F, Beunen, R., Lohr, A., & Van Assche, K.",
+        "journal": "The One Ocean Science Congress, Nice, France",
+        "doi": null
+      }
+    ]
+  },
+  "storybooks": [
+    {
+      "id": "sb1",
+      "title": "The Magic of the Mangroves",
+      "year": "2023",
+      "description": "An educational journey for young readers exploring how intricate mangrove roots protect our coastlines and provide safe nurseries for marine life.",
+      "coverImage": "/book-placeholder-1.jpg",
+      "purchaseLink": "#"
+    },
+    {
+      "id": "sb2",
+      "title": "Mystery of the Lagoon",
+      "year": "2024",
+      "description": "A vibrant tale introducing children to the concepts of biodiversity and the importance of keeping our coastal waters clean and healthy.",
+      "coverImage": "/book-placeholder-2.jpg",
+      "purchaseLink": "#"
+    }
+  ],
+  
+  "outreach": {
+    "initiatives": [
+      {
+        "id": "it1",
+        "title": "The Indigenous Tendrils",
+        "role": "Co-Founder & Executive Director",
+        "period": "2020 – Present",
+        "description": "Leading a community-based environmental initiative supporting coastal and fishing communities across all coastal districts in Sri Lanka . Focused on marine conservation, livelihood resilience, and environmental awareness[cite: 225]."
+      }
+    ],
+    "speaking": [
+      {
+        "id": "s1",
+        "title": "Our Blue World Documentary Screening",
+        "role": "Water Specialist / Panelist",
+        "location": "Utrecht, The Netherlands",
+        "date": "October 2025",
+        "description": "Shared insights on Indigenous water wisdom and sustainable water management [cite: 171-172]."
+      },
+      {
+        "id": "s2",
+        "title": "World Mangrove Day",
+        "role": "Invited Speaker",
+        "location": "Ministry of Fisheries, Sri Lanka",
+        "date": "2020 – 2023",
+        "description": "Expert speaker on mangrove ecosystems and ethnobiological research[cite: 173, 175]."
+      }
+    ],
+    "leadership": [
+      {
+        "id": "l1",
+        "title": "Early Career Ocean Professionals (ECOP)",
+        "role": "Advisory Board Member",
+        "period": "2025 – Present",
+        "description": "Providing strategic guidance on strengthening the role of early-career professionals in international ocean governance ."
+      }
+    ]
+  },
+  "research": {
+    "themes": [
+      {
+        "id": "governance",
+        "title": "Sustainable Coastal Governance",
+        "subtitle": "Transforming Land-Sea Interactions",
+        "description": "This research focuses on the evolution of governance strategies in coastal and marine environments[cite: 109, 112]. As a Work Package Coordinator for the Bluegreen Governance project, I lead methodological development for governance analysis, ensuring interdisciplinary collaboration across European institutions[cite: 230, 232].",
+        "keyPoints": [
+          "Strategies for transforming coastal governance[cite: 37].",
+          "Evolutionary governance perspectives in estuary management[cite: 40].",
+          "Addressing barriers and interdependent dimensions in marine policy[cite: 99]."
+        ]
+      },
+      {
+        "id": "mangroves",
+        "title": "Mangrove Social-Ecological Systems",
+        "subtitle": "Stakeholder Engagement & Serious Gaming",
+        "description": "My work explores the complex relationship between coastal communities and mangrove ecosystems[cite: 63, 65]. Utilizing Social Network Analysis (SNA) and Q methodology, I delineate expert stakeholder perceptions to support more effective co-management strategies in Sri Lanka[cite: 59, 72, 128].",
+        "keyPoints": [
+          "Development of 'The Mangal Play' for multi-stakeholder decision-making[cite: 81].",
+          "Mapping conservation conflicts using SNA and Q methodology[cite: 47].",
+          "Ethnobiological importance of mangroves to coastal communities[cite: 63]."
+        ]
+      },
+      {
+        "id": "biodiversity",
+        "title": "Biodiversity & Environmental Health",
+        "subtitle": "Ecosystem Functions and Pollution Dynamics",
+        "description": "Beyond coastal management, my foundational research investigates biodiversity from the soil up[cite: 168]. This includes the abundance and richness of Arbuscular Mycorrhizal fungi across various land-use types and assessing human health risks attributed to lagoon pollution[cite: 55, 86].",
+        "keyPoints": [
+          "Impact of invasive flora on soil invertebrate communities[cite: 74, 88].",
+          "Indicators of sewage pollution in tropical lagoon ecosystems[cite: 139].",
+          "Microplastic accumulation across different trophic levels[cite: 154]."
+        ]
+      }
+    ]
+  }
+}
+  
+
+
+
+  
