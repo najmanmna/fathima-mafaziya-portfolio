@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import contentData from "@/data/content.json";
+
+const themeImages = [
+  "/researchtheme1.jpg",
+  "/researchtheme2.jpg",
+  "/researchtheme3.png",
+];
 
 /* ── Per-section scroll reveal hook ──────────────────────────────────────
    Each theme section gets its own ref so children can stagger on enter.
@@ -36,74 +43,17 @@ function useReveal() {
   return ref;
 }
 
-/* ── Abstract theme visual placeholder ──────────────────────────────────
-   Each theme gets a distinct geometric pattern so the grid feels curated,
-   not repeated. Swap these out 1-for-1 when real photography arrives.
-────────────────────────────────────────────────────────────────────────── */
 function ThemeVisual({ index }: { index: number }) {
-  const patterns = [
-    /* 0 — Mangrove roots: concentric arcs */
-    <svg key="0" className="absolute inset-0 w-full h-full opacity-[0.12]" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      {[40, 80, 120, 160, 200, 240].map((r, i) => (
-        <ellipse key={i} cx="200" cy="340" rx={r * 2} ry={r} fill="none" stroke="rgba(101,139,117,0.8)" strokeWidth="0.8" />
-      ))}
-      {[0, 40, 80, 120, 160, 200, 240, 280, 320, 360].map((a, i) => (
-        <line key={i} x1="200" y1="340" x2={200 + 280 * Math.cos((a * Math.PI) / 180)} y2={340 + 280 * Math.sin((a * Math.PI) / 180)} stroke="rgba(101,139,117,0.3)" strokeWidth="0.5" />
-      ))}
-    </svg>,
-
-    /* 1 — Governance nodes: network graph */
-    <svg key="1" className="absolute inset-0 w-full h-full opacity-[0.14]" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      {[[200,150],[80,60],[320,60],[60,220],[340,220],[200,30],[130,200],[270,200]].map(([x,y], i, arr) =>
-        arr.slice(i+1).map(([x2,y2], j) => (
-          <line key={`${i}-${j}`} x1={x} y1={y} x2={x2} y2={y2} stroke="rgba(30,58,95,0.4)" strokeWidth="0.7" />
-        ))
-      )}
-      {[[200,150],[80,60],[320,60],[60,220],[340,220],[200,30],[130,200],[270,200]].map(([x,y], i) => (
-        <circle key={i} cx={x} cy={y} r={i === 0 ? 8 : 4} fill={i === 0 ? "rgba(101,139,117,0.6)" : "rgba(30,58,95,0.4)"} />
-      ))}
-    </svg>,
-
-    /* 2 — Flood governance: contour lines */
-    <svg key="2" className="absolute inset-0 w-full h-full opacity-[0.12]" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      {[20,50,80,110,140,170,200].map((offset, i) => (
-        <path key={i} d={`M0,${150+offset*0.6} Q100,${130+offset*0.4} 200,${150+offset*0.6} T400,${150+offset*0.6}`} fill="none" stroke="rgba(30,58,95,0.5)" strokeWidth="0.8" />
-      ))}
-      {[20,50,80,110,140,170,200].map((offset, i) => (
-        <path key={i} d={`M0,${150-offset*0.6} Q100,${170-offset*0.4} 200,${150-offset*0.6} T400,${150-offset*0.6}`} fill="none" stroke="rgba(30,58,95,0.3)" strokeWidth="0.6" />
-      ))}
-    </svg>,
-  ];
-
   return (
-    <div className="aspect-[4/3] relative z-20 bg-paper border border-charcoal/8 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.07)] rounded-[2px] overflow-hidden">
-      {/* Grid underlay */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(44,51,56,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(44,51,56,0.5) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
+    <div className="relative z-20 overflow-hidden rounded-xs shadow-[0_24px_64px_-16px_rgba(0,0,0,0.1)] group/img">
+      <Image
+        src={themeImages[index]}
+        alt={`Research theme ${index + 1}`}
+        width={0}
+        height={0}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="w-full h-auto transition-transform duration-[1.4s] ease-out group-hover/img:scale-105"
       />
-      {/* Theme pattern */}
-      {patterns[index % patterns.length]}
-
-      {/* Corner crosshairs */}
-      {[["top-4 left-4", "top-4 left-4"], ["top-4 right-4", "top-4 right-4"]].map((_, i) => (
-        <div key={i} className={`absolute ${i === 0 ? "top-4 left-4" : "top-4 right-4"} z-20 opacity-30`}>
-          <div className={`w-4 h-[1px] bg-sage ${i === 1 ? "ml-auto" : ""}`} />
-          <div className="w-[1px] h-4 bg-sage ml-[7.5px] -mt-[0.5px]" />
-        </div>
-      ))}
-
-      {/* Label */}
-      <div className="absolute bottom-5 left-5 z-20">
-        <span className="text-[8px] font-bold tracking-[0.4em] text-charcoal/30 uppercase">
-          Theme 0{index + 1} Visual
-        </span>
-      </div>
     </div>
   );
 }
@@ -251,6 +201,11 @@ export default function ResearchPage() {
 
                 {/* Description */}
                 <p className="text-charcoal/65 leading-relaxed text-[17px] font-light max-w-xl">
+                  {"decriptionBold" in theme && theme.decriptionBold && (
+                    <strong className="font-semibold text-charcoal/80">
+                      {theme.decriptionBold}{" "}
+                    </strong>
+                  )}
                   {theme.description}
                 </p>
 
@@ -311,7 +266,13 @@ export default function ResearchPage() {
   );
 }
 
-/* ── Supervision Banner — extracted for clarity ──────────────────────── */
+const engagementRegions = [
+  { label: "EU Horizon Europe", sub: "European Institutions" },
+  { label: "South Asia", sub: "Regional Engagement" },
+];
+
+const pills = ["Coastal Governance", "Climate Adaptation", "Transdisciplinary"];
+
 function SupervisionBanner() {
   const bannerRef = useRef<HTMLElement>(null);
 
@@ -323,135 +284,170 @@ function SupervisionBanner() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            items.forEach((item) => { item.style.animationPlayState = "running"; });
+            items.forEach((item) => {
+              item.style.animationPlayState = "running";
+            });
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     if (el) observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const universities = ["ULB", "VUB", "University of Ruhuna", "Ghent University"];
-
   return (
     <section
       ref={bannerRef}
-      className="mt-40 lg:mt-64 relative bg-ocean text-white overflow-hidden rounded-[2px] group"
+      className="mt-40 lg:mt-64 relative bg-ocean text-white overflow-hidden rounded-[3px] group"
     >
       {/* Architectural grid texture */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 opacity-[0.07]"
+        className="absolute inset-0 z-0 opacity-[0.05]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
+          backgroundSize: "48px 48px",
         }}
       />
 
-      {/* Radial glow center-left */}
+      {/* Radial glow */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-0 w-[600px] h-full pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 80% at 10% 50%, rgba(101,139,117,0.12) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 90% at -5% 60%, rgba(101,139,117,0.14) 0%, transparent 65%), radial-gradient(ellipse 40% 40% at 105% 20%, rgba(101,139,117,0.07) 0%, transparent 60%)",
         }}
       />
 
       {/* Big background letter */}
       <div
         aria-hidden="true"
-        className="absolute -bottom-16 -right-6 text-[260px] font-lora font-bold text-white/[0.03] leading-none pointer-events-none select-none transition-transform duration-[3s] group-hover:scale-110 group-hover:-translate-y-4"
+        className="absolute -bottom-20 -right-2 font-lora font-semibold text-white/2.5 leading-none pointer-events-none select-none transition-transform duration-[3s] group-hover:scale-110 group-hover:-translate-y-6"
+        style={{ fontSize: "clamp(200px, 28vw, 340px)" }}
       >
-        M
+        S
       </div>
 
-      <div className="relative z-10 p-12 md:p-20 lg:p-24 grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24 items-center">
+      <div className="relative z-10 p-10 md:p-16 lg:p-20 grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-start">
 
-        {/* Left: text + stat */}
-        <div className="lg:col-span-7 space-y-8">
+        {/* ── Left column ── */}
+        <div className="space-y-0">
+
+          {/* Eyebrow */}
           <div
             data-reveal
-            className="flex items-center gap-4"
-            style={{ animation: "revealUp 0.7s ease both", animationPlayState: "paused" }}
+            className="flex items-center gap-3"
+            style={{ animation: "revealUp 0.6s ease both", animationPlayState: "paused" }}
           >
-            <span className="h-[1px] w-8 bg-sage" />
-            <span className="text-[10px] font-bold tracking-[0.42em] text-sage uppercase">
+            <span className="block h-px w-8 bg-sage" />
+            <span className="text-[10px] font-medium tracking-[0.42em] text-sage uppercase">
               Academic Leadership
             </span>
           </div>
 
+          {/* Heading */}
           <h2
             data-reveal
-            className="text-4xl md:text-5xl lg:text-6xl font-lora tracking-tight leading-[1.06]"
-            style={{ animation: "revealUp 0.75s ease both 0.1s", animationPlayState: "paused" }}
+            className="font-lora text-[clamp(2.4rem,5vw,3.6rem)] leading-[1.05] tracking-tight mt-4 mb-3"
+            style={{ animation: "revealUp 0.65s ease both 0.1s", animationPlayState: "paused" }}
           >
-            Mentorship &amp; <br />
-            <span className="font-light text-sage">Supervision.</span>
+            <span className="text-white/50">From </span>
+            <span className="text-white">Research</span>
+            <br />
+            <em className="font-light not-italic text-sage">to Impact.</em>
           </h2>
+
+          {/* Subtitle */}
+          <p
+            data-reveal
+            className="text-[11px] font-medium tracking-[0.22em] uppercase text-white/40 mb-6"
+            style={{ animation: "revealUp 0.65s ease both 0.15s", animationPlayState: "paused" }}
+          >
+            Bridging Science, Communities, and Coastal Governance Through Collaborative Action
+          </p>
+
+          {/* Body */}
+          <p
+            data-reveal
+            className="text-[clamp(0.875rem,1.4vw,1rem)] leading-[1.78] text-white/65 font-light max-w-[52ch]"
+            style={{ animation: "revealUp 0.65s ease both 0.2s", animationPlayState: "paused" }}
+          >
+            My work aims to bridge the gap between scientific research, community knowledge, and environmental governance through collaborative and participatory approaches. I am particularly interested in strengthening dialogue and knowledge exchange between Global North and Global South contexts by connecting diverse knowledge systems, experiences, and environmental realities.
+          </p>
 
           <p
             data-reveal
-            className="text-lg md:text-xl text-white/65 leading-relaxed font-light max-w-2xl"
-            style={{ animation: "revealUp 0.75s ease both 0.2s", animationPlayState: "paused" }}
+            className="text-[clamp(0.875rem,1.4vw,1rem)] leading-[1.78] text-white/65 font-light max-w-[52ch] mt-5"
+            style={{ animation: "revealUp 0.65s ease both 0.25s", animationPlayState: "paused" }}
           >
-            Research is a collaborative journey. I have had the privilege of
-            mentoring and co-supervising over 10 Master's and Bachelor's
-            students from Belgium, Rwanda, and Sri Lanka on diverse topics
-            ranging from human-elephant conflict to microplastic accumulation.
+            Beyond academic research, I engage with local communities, policymakers, NGOs, and interdisciplinary research networks to co-develop more inclusive and context-sensitive approaches to coastal governance, sustainability, and climate adaptation. This includes stakeholder engagement, knowledge co-production, capacity building, policy dialogue, and transdisciplinary collaboration across local and international settings.
           </p>
 
-          {/* Stat row */}
-          <div
-            data-reveal
-            className="flex items-center gap-10 pt-4"
-            style={{ animation: "revealUp 0.75s ease both 0.3s", animationPlayState: "paused" }}
-          >
-            <div className="overflow-hidden">
-              <div style={{ animation: "tickUp 0.8s ease both 0.5s", animationPlayState: "inherit" }}>
-                <span className="block text-[56px] font-lora font-bold text-sage/80 leading-none">
-                  10+
-                </span>
-                <span className="text-[9px] font-bold tracking-[0.38em] text-white/35 uppercase mt-1 block">
-                  Students Mentored
-                </span>
-              </div>
-            </div>
-            <span className="w-[1px] h-16 bg-white/10" />
-            <div className="overflow-hidden">
-              <div style={{ animation: "tickUp 0.8s ease both 0.65s", animationPlayState: "inherit" }}>
-                <span className="block text-[56px] font-lora font-bold text-white/30 leading-none">
-                  3
-                </span>
-                <span className="text-[9px] font-bold tracking-[0.38em] text-white/35 uppercase mt-1 block">
-                  Countries
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Right: university badges */}
+        {/* ── Right column ── */}
         <div
           data-reveal
-          className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end content-start"
-          style={{ animation: "revealFade 0.85s ease both 0.35s", animationPlayState: "paused" }}
+          className="flex flex-col gap-4"
+          style={{ animation: "revealFade 0.75s ease both 0.35s", animationPlayState: "paused" }}
         >
-          <p className="w-full text-[9px] font-bold tracking-[0.4em] text-white/25 uppercase mb-2 lg:text-right">
-            Partner Institutions
+          <p className="text-[9px] font-medium tracking-[0.38em] text-white/22 uppercase mb-1">
+            Engagement Regions
           </p>
-          {universities.map((uni) => (
-            <span
-              key={uni}
-              className="inline-flex items-center px-5 py-3 border border-white/15 bg-white/5 hover:bg-white hover:text-ocean hover:border-white transition-all duration-500 text-[11px] font-bold tracking-[0.12em] uppercase backdrop-blur-sm cursor-default rounded-[2px]"
+
+          {engagementRegions.map((region) => (
+            <div
+              key={region.label}
+              className="border border-white/15 bg-white/4 hover:bg-sage/9 hover:border-sage/35 hover:translate-x-1 transition-all duration-400 px-[1.1rem] py-[0.9rem] rounded-xs cursor-default"
             >
-              {uni}
-            </span>
+              <span className="block text-[11px] font-medium tracking-[0.2em] uppercase text-white/88 leading-snug">
+                {region.label}
+              </span>
+              <span className="block text-[10px] tracking-[0.15em] text-white/35 mt-0.5">
+                {region.sub}
+              </span>
+            </div>
           ))}
+
+          {/* Thematic pills */}
+          <div className="flex flex-wrap gap-2 mt-1">
+            {pills.map((pill) => (
+              <span
+                key={pill}
+                className="text-[10px] font-medium tracking-[0.18em] uppercase text-sage border border-sage/30 bg-sage/6 px-3 py-1.5 rounded-full"
+              >
+                {pill}
+              </span>
+            ))}
+          </div>
+
+          {/* Divider */}
+          <div className="w-full h-px bg-white/8 mt-3" />
+
+          {/* Stats */}
+          <div className="flex items-center gap-6 pt-1">
+            <div className="flex flex-col gap-0.5">
+              <span className="font-lora text-[3rem] font-semibold text-sage leading-none">
+                10+
+              </span>
+              <span className="text-[9px] font-medium tracking-[0.36em] text-white/35 uppercase mt-1">
+                Countries
+              </span>
+            </div>
+            <span className="w-px h-14 bg-white/15 shrink-0" />
+            <div className="flex flex-col gap-0.5">
+              <span className="font-lora text-[3rem] font-semibold text-white/25 leading-none">
+                2
+              </span>
+              <span className="text-[9px] font-medium tracking-[0.36em] text-white/35 uppercase mt-1">
+                Projects
+              </span>
+            </div>
+          </div>
         </div>
 
       </div>

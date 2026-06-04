@@ -116,7 +116,7 @@ export default function Hero() {
                   aria-hidden="true"
                 />
                 <span className="text-sage text-[9px] md:text-[10px] font-bold tracking-[0.45em] uppercase">
-                  Postdoctoral Researcher
+                  Transdisciplinary Coastal Systems Scientist
                 </span>
               </div>
 
@@ -143,18 +143,18 @@ export default function Hero() {
               {/* Bio paragraph */}
               <div className="ha-3 max-w-lg 2xl:max-w-2xl">
                 <p className="text-base md:text-lg text-charcoal/55 font-light leading-[1.8] border-l border-sage/35 pl-6">
-                  Transforming mangrove social-ecological systems and flood governance
-                  through an evolutionary, multi-stakeholder perspective.
+                  Integrating ecological science, governance, and community knowledge for sustainable coastal transformation
+
                 </p>
               </div>
 
               {/* Research tags */}
               <div className="ha-4 flex flex-wrap gap-2">
                 {[
-                  "Mangrove Ecology",
-                  "Flood Governance",
-                  "Social-Ecological Systems",
-                  "Coastal Policy",
+                  "Social–Ecological Systems",
+                  "Coastal Governance & Policy",
+                  "Flood Risk & Resilience",
+                  "Mangrove Ecosystems",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -287,9 +287,9 @@ export default function Hero() {
                       </p>
                       <p className="text-[11px] leading-relaxed"
                         style={{ color: "rgba(248,244,235,0.6)" }}>
-                        Mangroves · Flood Risk
+                        Coastal & Marine Social–Ecological Systems · Governance · Climate & Flood Resilience.
                         <br />
-                        Coastal Governance
+                        Mangroves Nature-Based Solutions
                       </p>
                     </div>
 
@@ -318,7 +318,7 @@ export default function Hero() {
                         className="text-[8px] font-medium tracking-[0.3em] uppercase"
                         style={{ color: "rgba(248,244,235,0.55)" }}
                       >
-                        Heerlen / Sri Lanka
+                        Based in the Netherlands · Working across tropical coastal systems and communities
                       </p>
                     </div>
 

@@ -1,32 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import contentData from "../data/content.json";
-
-/* ── Floating annotation chip ─────────────────────────────────────────── */
-function Chip({
-  label,
-  sub,
-  className = "",
-}: {
-  label: string;
-  sub: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`absolute z-30 bg-white/90 backdrop-blur-sm border border-charcoal/8 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.12)] px-4 py-3 rounded-[2px] ${className}`}
-    >
-      <p className="text-[9px] font-bold tracking-[0.38em] text-ocean/70 uppercase mb-0.5">
-        {label}
-      </p>
-      <p className="text-[11px] font-medium text-charcoal/60 tracking-wide">
-        {sub}
-      </p>
-    </div>
-  );
-}
 
 export default function FeaturedHighlight() {
   const { featuredHighlight } = contentData;
@@ -87,7 +64,7 @@ export default function FeaturedHighlight() {
             className="text-5xl md:text-6xl lg:text-7xl xl:text-[80px] font-lora text-ocean leading-[1.04] tracking-tight"
             style={{ animation: "revealUp 0.75s ease both 0.1s", animationPlayState: "paused" }}
           >
-            Bluegreen <br />
+            BlueGreen <br />
             <span className="text-sage font-light">Governance.</span>
           </h2>
 
@@ -120,7 +97,7 @@ export default function FeaturedHighlight() {
                 Duration
               </p>
               <p className="text-[11px] font-medium text-charcoal/60 tracking-wide">
-                2019 – 2024
+                2024-2027
               </p>
             </div>
             <span className="w-[1px] h-8 bg-charcoal/10" />
@@ -129,7 +106,7 @@ export default function FeaturedHighlight() {
                 Framework
               </p>
               <p className="text-[11px] font-medium text-charcoal/60 tracking-wide">
-                SES / WP4
+                Evolutionary Governance Theory
               </p>
             </div>
           </div>
@@ -170,120 +147,27 @@ export default function FeaturedHighlight() {
 
         </div>
 
-        {/* ── RIGHT COLUMN: Architectural Blueprint Visual ──────────────── */}
+        {/* ── RIGHT COLUMN: BlueGreen Image ────────────────────────────── */}
         <div
           data-reveal
           className="lg:col-span-6 relative flex justify-end"
           style={{ animation: "revealFade 1s ease both 0.2s", animationPlayState: "paused" }}
         >
-          {/* Outer group for coordinated hover on frame + visual */}
-          <div className="group relative w-full max-w-[480px] xl:max-w-[560px]">
+          <div className="group relative w-full max-w-[480px] xl:max-w-[580px]">
 
-            {/* ── Offset decorative border ──────────────────────────────
-                FIX: was using group-hover:-top-12 / -right-12 which are
-                not valid Tailwind utilities. Now uses CSS translate so
-                the hover shift actually works.
-            ─────────────────────────────────────────────────────────── */}
-            <div className="absolute -top-7 -right-7 w-full aspect-square border border-sage/30 rounded-[2px] z-0 pointer-events-none transition-transform duration-[900ms] ease-out group-hover:-translate-x-3 group-hover:-translate-y-3" />
-
-            {/* ── Main visual frame ──────────────────────────────────── */}
-            <div className="relative w-full aspect-square bg-white shadow-[0_32px_80px_-20px_rgba(0,0,0,0.07)] border border-charcoal/6 overflow-hidden flex items-center justify-center rounded-[2px] z-10">
-
-              {/* Watermark label */}
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-8 -right-6 text-[180px] xl:text-[240px] font-lora font-bold text-ocean/[0.04] leading-none select-none pointer-events-none group-hover:scale-105 group-hover:-translate-y-6 group-hover:-translate-x-4 transition-all duration-[2s] ease-out"
-              >
-                WP4
-              </div>
-
-              {/* Architectural grid pattern */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-0 opacity-[0.07]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(rgba(44,51,56,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(44,51,56,0.6) 1px, transparent 1px)",
-                  backgroundSize: "36px 36px",
-                }}
+            {/* Image frame */}
+            <div className="relative w-full overflow-hidden rounded-xs shadow-[0_32px_80px_-20px_rgba(0,0,0,0.12)] z-10">
+              <Image
+                src="/BlueGreen.jpg"
+                alt="BlueGreen Governance project"
+                width={0}
+                height={0}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
+                className="w-full h-auto transition-transform duration-[1.4s] ease-out group-hover:scale-105"
               />
-
-              {/* Radial glow — centres the eye */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-0 pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(101,139,117,0.06) 0%, transparent 70%)",
-                }}
-              />
-
-              {/* ── Geometric centerpiece ──────────────────────────── */}
-              <div className="relative z-10 flex items-center justify-center">
-
-                {/* Outer ring — slow orbit */}
-                <div className="w-56 h-56 xl:w-64 xl:h-64 border border-sage/25 rounded-full animate-[spin_70s_linear_infinite] relative flex items-center justify-center">
-                  {/* Orbit markers */}
-                  <span className="w-1.5 h-1.5 rounded-full bg-sage absolute top-0 -translate-y-1/2" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-ocean absolute bottom-0 translate-y-1/2" />
-                  <span className="w-1 h-1 rounded-full bg-charcoal/20 absolute left-0 -translate-x-1/2" />
-                </div>
-
-                {/* Middle dashed ring — counter-spin */}
-                <div className="w-40 h-40 xl:w-48 xl:h-48 border border-dashed border-ocean/20 rounded-full absolute animate-[spin_45s_linear_infinite_reverse]" />
-
-                {/* Inner solid ring */}
-                <div className="w-24 h-24 xl:w-28 xl:h-28 border border-sage/20 rounded-full absolute" />
-
-                {/* Centre dot pulse */}
-                <div className="absolute flex items-center justify-center">
-                  <span className="w-2 h-2 rounded-full bg-sage" />
-                  <span className="absolute w-2 h-2 rounded-full bg-sage animate-ping opacity-40" />
-                </div>
-
-                {/* Inner label — static over the spinning rings */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-[8px] font-bold tracking-[0.44em] text-ocean/45 uppercase mb-0.5 mt-20">
-                    Horizon Europe
-                  </span>
-                  <span className="text-[7px] font-medium tracking-widest text-charcoal/35 uppercase">
-                    Methodology Map
-                  </span>
-                </div>
-
-              </div>
-              {/* end centerpiece */}
-
-              {/* ── Floating annotation chips ────────────────────────
-                  These live inside the frame (overflow-hidden clips them
-                  gracefully) and give the diagram a real research feel.
-              ─────────────────────────────────────────────────────── */}
-
-              {/* Top-left: stakeholder count */}
-              <Chip
-                label="Sample"
-                sub="n = 47 stakeholders"
-                className="top-6 left-6 animate-[floatA_6s_ease-in-out_infinite]"
-              />
-
-              {/* Bottom-right: output type */}
-              <Chip
-                label="Output"
-                sub="Policy Brief + Dataset"
-                className="bottom-6 right-6 animate-[floatB_7s_ease-in-out_infinite]"
-              />
-
-              {/* Top-right: a small crosshair marker */}
-              <div className="absolute top-6 right-6 z-30 opacity-40">
-                <div className="w-4 h-[1px] bg-ocean/50" />
-                <div className="w-[1px] h-4 bg-ocean/50 -mt-[8px] ml-[7.5px]" />
-              </div>
-
             </div>
-            {/* end main visual frame */}
 
           </div>
-          {/* end group wrapper */}
         </div>
         {/* end right column */}
 

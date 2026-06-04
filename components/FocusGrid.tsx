@@ -55,15 +55,15 @@ export default function FocusGrid() {
             </span>
           </div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl text-ocean font-lora leading-[1.04] tracking-tight max-w-xl">
-            Primary <br className="hidden md:block" />
-            <span className="text-sage font-light">Research</span> Pillars.
+            Research <br className="hidden md:block" />
+            <span className="text-sage font-light">Focus.</span>
           </h2>
         </div>
 
         {/* Right: standfirst copy */}
         <p className="text-lg md:text-xl text-charcoal/50 max-w-md font-light leading-relaxed border-l border-sage/30 pl-6 md:pl-10 pb-1">
-          Integrating social science and marine biology to address the wicked
-          problems of coastal management.
+          Addressing complex coastal challenges through social–ecological systems
+          research at the interface of science, policy, and communities.
         </p>
       </div>
 
